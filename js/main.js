@@ -66,6 +66,16 @@ function filterLibraryCards(query) {
   });
 }
 
+// Highlight the nav link for the page the user is on
+function highlightCurrentNav() {
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll("nav a").forEach((link) => {
+    const linkPage = link.getAttribute("href").split("/").pop();
+    link.classList.toggle("active", linkPage === currentPage);
+  });
+}
+
 // Single consolidated DOMContentLoaded listener for the entire page
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Dark mode initialization
@@ -73,6 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("dark-mode");
   }
   updateThemeButtons();
+  highlightCurrentNav();
 
   // 2. Search bar functionality & URL query parameter handling
   const searchForm = document.querySelector(".nav-search");
