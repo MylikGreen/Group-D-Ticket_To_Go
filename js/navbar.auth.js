@@ -1,3 +1,4 @@
+/* global studyToGoSupabase */
 
 document.addEventListener("DOMContentLoaded", async () => {
     const loginLink = document.getElementById("login-link");
