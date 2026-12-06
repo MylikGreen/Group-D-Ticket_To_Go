@@ -40,13 +40,16 @@
       </form>
 
       <nav>
-        <a href="index.html" class="active">Home</a>
-        <a href="pages/decks.html">My Decks</a>
-        <a href="pages/study.html">Study</a>
-        <a href="pages/assistant.html">AI Assistant</a>
-        <a href="pages/library.html">Library</a>
-        <!-- MOVED HERE -->
-      </nav>
+    <a href="index.html" class="active">Home</a>
+    <a href="pages/decks.html">My Decks</a>
+    <a href="pages/study.html">Study</a>
+    <a href="pages/assistant.html">AI Assistant</a>
+    <a href="pages/library.html">Library</a>
+    <a href="pages/login.html" id="login-link">Log In</a>
+    <button type="button" id="logout-button" class="nav-link-button" style="display: none;"> Log Out
+</button>
+
+</nav>
     </header>
     <main>
       <section class="hero">
@@ -78,7 +81,9 @@
     <footer>
       <p>Study To-Go · CS3203 Fall 2026 · Group D</p>
     </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/navbar.auth.js"></script>
   </body>
 </html>
