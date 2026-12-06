@@ -1,3 +1,4 @@
+/* global studyToGoSupabase */
 
 const authForm = document.getElementById("auth-form");
 const authMessage = document.getElementById("auth-message");
