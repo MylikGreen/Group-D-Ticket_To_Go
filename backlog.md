@@ -97,7 +97,7 @@ Done when:
 ```
 
 ### Add AI tool to flashcards
-**Assigned:** Lucia · **Labels:** ai-tool, high · **Due:** 10/17
+**Assigned:** Lucia · **Built by:** Lawson (PR #39) · **Labels:** ai-tool, high · **Due:** 10/17
 ```
 Users can paste their notes and the AI makes flashcards from them.
 
@@ -272,10 +272,10 @@ Owners: please confirm your row and tick your checkboxes above if it's done.
 | Write README | Mylik | 9/25 | Done |
 | Set up project board | Lawson | 9/25 | Owner to confirm |
 | Create cards | Henry | 10/15 | Done |
-| Add AI tool to flashcards | Lucia | 10/17 | Owner to confirm |
+| Add AI tool to flashcards | Lucia (planned), Lawson (built) | 10/17 | Done by Lawson (PR #39), task moved during the sprint |
 | Add AI assistant | Mylik, Henry | 10/25 | Owner to confirm |
 | Improve UI and add search | Lucas, Mylik | 10/26 | Done Oct 30 (search added) |
-| Add navigation buttons | Lucia | 10/20 | Done |
+| Add navigation buttons | Lucia | 10/20 | Done (highlighting fixed Dec 2, PR #44) |
 | Add features for cards | Lawson | 10/25 | Done (flip, known, shuffle) |
 | Practice mode with AI | Lawson | 11/2 | Done (AI Practice Questions, PR #39) |
 | Review answer tab | Lucas, Henry | 11/15 | Not started, moved to Sprint 6 |
