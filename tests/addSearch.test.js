@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const addSearch = require("../js/addSearch.js"); // <-- Changed from "../" to "./" because it's in the root folder
+const { addSearch } = require("../js/main.js");
 
 test("addSearch validation", async (t) => {
   await t.test("returns false for null input", () => {

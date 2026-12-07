@@ -1,3 +1,4 @@
+/* global module */
 // Shared code for every page
 
 // Save and load data from the browser so decks stay after refreshing
@@ -51,6 +52,13 @@ function toggleDarkMode() {
   updateThemeButtons();
 }
 
+// Search queries must be a non-empty string of at most 255 characters
+const MAX_SEARCH_LENGTH = 255;
+
+function addSearch(query) {
+  return typeof query === "string" && query.trim() !== "" && query.length <= MAX_SEARCH_LENGTH;
+}
+
 // Helper to filter library cards on the page
 function filterLibraryCards(query) {
   const cleanQuery = query.toLowerCase().trim();
@@ -77,49 +85,59 @@ function highlightCurrentNav() {
 }
 
 // Single consolidated DOMContentLoaded listener for the entire page
-document.addEventListener("DOMContentLoaded", () => {
-  // 1. Dark mode initialization
-  if (localStorage.getItem("darkMode") === "true") {
-    document.body.classList.add("dark-mode");
-  }
-  updateThemeButtons();
-  highlightCurrentNav();
-
-  // 2. Search bar functionality & URL query parameter handling
-  const searchForm = document.querySelector(".nav-search");
-  const searchInput = document.querySelector(".nav-search input");
-  
-  if (searchInput) {
-    // Check if arriving on library.html?q=...
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialQuery = urlParams.get("q");
-    
-    if (initialQuery) {
-      searchInput.value = initialQuery;
-      filterLibraryCards(initialQuery);
+// (skipped when main.js is loaded by Node for unit tests)
+if (typeof document !== "undefined")
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1. Dark mode initialization
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark-mode");
     }
+    updateThemeButtons();
+    highlightCurrentNav();
 
-    // Live filtering if typing directly on the library page
-    searchInput.addEventListener("input", (e) => {
-      if (window.location.pathname.includes("library.html")) {
-        filterLibraryCards(e.target.value);
+    // 2. Search bar functionality & URL query parameter handling
+    const searchForm = document.querySelector(".nav-search");
+    const searchInput = document.querySelector(".nav-search input");
+
+    if (searchInput) {
+      searchInput.maxLength = MAX_SEARCH_LENGTH;
+
+      // Check if arriving on library.html?q=...
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialQuery = urlParams.get("q");
+
+      if (addSearch(initialQuery)) {
+        searchInput.value = initialQuery;
+        filterLibraryCards(initialQuery);
       }
-    });
 
-    // Handle form submit / Enter key press on any page
-    if (searchForm) {
-      searchForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const query = searchInput.value.trim();
-        if (!query) return;
-
-        // Determine correct path to library.html based on current folder depth
-        const isSubpage = window.location.pathname.includes("/pages/");
-        const libraryPath = isSubpage ? "library.html" : "pages/library.html";
-
-        // Redirect to library page with the search query in URL
-        window.location.href = `${libraryPath}?q=${encodeURIComponent(query)}`;
+      // Live filtering if typing directly on the library page
+      searchInput.addEventListener("input", (e) => {
+        if (window.location.pathname.includes("library.html")) {
+          // An invalid or empty query shows every card again
+          filterLibraryCards(addSearch(e.target.value) ? e.target.value : "");
+        }
       });
+
+      // Handle form submit / Enter key press on any page
+      if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!addSearch(searchInput.value)) return;
+          const query = searchInput.value.trim();
+
+          // Determine correct path to library.html based on current folder depth
+          const isSubpage = window.location.pathname.includes("/pages/");
+          const libraryPath = isSubpage ? "library.html" : "pages/library.html";
+
+          // Redirect to library page with the search query in URL
+          window.location.href = `${libraryPath}?q=${encodeURIComponent(query)}`;
+        });
+      }
     }
-  }
-});
+  });
+
+// Export for Node.js test runners
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { addSearch };
+}
