@@ -1,3 +1,4 @@
+/* global validateDeckName, validateFlashcard */
 // My Decks page: create, rename, delete decks and add, edit, delete cards
 
 let decks = loadDecks();
@@ -78,8 +79,9 @@ $("new-deck-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const input = $("new-deck-name");
   const name = input.value.trim();
-  if (!name) {
-    $("deck-error").textContent = "Give your deck a name first.";
+  if (!validateDeckName(name)) {
+    $("deck-error").textContent =
+      "Deck names must contain between 1 and 60 characters.";
     return;
   }
   $("deck-error").textContent = "";
@@ -174,9 +176,10 @@ $("card-form").addEventListener("submit", (e) => {
   const front = $("card-front").value.trim();
   const back = $("card-back").value.trim();
 
-  // Empty cards can't be saved
-  if (!front || !back) {
-    $("card-error").textContent = "Both the front and the back need some text.";
+  // Validate flashcard content before saving.
+  if (!validateFlashcard(front, back)) {
+    $("card-error").textContent =
+      "Both sides must contain between 1 and 1000 characters.";
     return;
   }
 
@@ -199,11 +202,17 @@ $("back-btn").addEventListener("click", closeDeck);
 $("rename-deck").addEventListener("click", () => {
   const deck = getOpenDeck();
   const name = prompt("Rename deck:", deck.name);
-  if (name && name.trim()) {
-    deck.name = name.trim().slice(0, 60);
-    persist();
-    renderEditor();
+
+  if (name === null) return;
+
+  if (!validateDeckName(name.trim())) {
+    alert("Deck names must contain between 1 and 60 characters.");
+    return;
   }
+
+  deck.name = name.trim();
+  persist();
+  renderEditor();
 });
 
 $("study-deck").addEventListener("click", () => {
